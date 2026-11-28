@@ -27,7 +27,7 @@ Built inside `INPUT_FILES/REACT_VITE_STARTER/` using React 18 functional compone
 - Completed:
   * Production build (`npm run build`): 42 modules, 0 errors, 0 warnings.
   * Chrome DevTools QA on both `http://127.0.0.1:4173/` and `https://restaurant-mu-ashy.vercel.app/`: 0 console errors, 0 warnings, 0 failed requests; responsive layout verified at 320px, 390px, 768px, 1024px, and 1440px; mobile menu keyboard/Escape verified; all form validation & local confirmation checks passed; secrets grep scan passed.
-  * Lighthouse: mobile, Performance only, run in Lighthouse CLI (v13.6.0, headless Microsoft Edge on Windows 11) on 28 Nov 2026 against the live URL (`https://restaurant-mu-ashy.vercel.app/`) with default mobile throttling — Score: 100/100 (FCP 0.9 s, LCP 1.1 s, TBT 0 ms, CLS 0, Speed Index 1.2 s).
+  * Lighthouse: mobile, Performance only, run in Lighthouse CLI (v13.6.0, headless Microsoft Edge on Windows 11) on 28 Nov 2026 against the live URL (`https://restaurant-mu-ashy.vercel.app/`) with default mobile throttling — 3 runs: 100 / 99 / 100 (Run 1: FCP 0.9 s, LCP 1.1 s, TBT 0 ms, CLS 0, Speed Index 1.2 s).
   * Full test log recorded in `TEST_RESULTS.txt` and `INPUT_FILES/QA/ACCEPTANCE_TEST_MATRIX.csv`.
 - Not Tested (known limitations):
   * Firefox (not installed on Windows machine)

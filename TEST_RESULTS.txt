@@ -23,7 +23,7 @@ Output:
 2.1 Console & Network (verified on both http://127.0.0.1:4173/ and https://restaurant-mu-ashy.vercel.app/)
 - Console errors: 0
 - Console warnings: 0
-- Network requests: 10 total, 0 failed, 0 404s
+- Network requests: 10 total (9 HTTP requests + 1 browser data URI), 0 failed, 0 404s
   * GET / -> 200
   * GET /favicon.svg -> 200
   * GET /assets/hero_plate.webp -> 200
@@ -33,12 +33,14 @@ Output:
   * GET /assets/citrus_pasta.webp -> 200
   * GET /assets/index-5MoxeDcK.js -> 200
   * GET /assets/index-B7kSHZh0.css -> 200
+  * GET data:image/svg+xml;base64,... -> 200
 
 2.2 Responsive Viewports (No Horizontal Overflow)
 - 320x700  : PASS (Single-column stacked layout, no horizontal overflow)
 - 390x844  : PASS (Single-column stacked layout, mobile hamburger nav, no overflow)
 - 768x1024 : PASS (2-column hero/menu/form, desktop nav, no overflow)
 - 1024x768 : PASS (3-column menu grid, 2-column hero/form, no overflow)
+- 1200x800 : PASS (Desktop layout, 3-column menu grid, 2-column hero/form, no overflow — verified on https://restaurant-mu-ashy.vercel.app/)
 - 1440x900 : PASS (Full desktop layout, no overflow)
 
 2.3 Mobile Navigation Accessibility (390x844, verified on local preview & Vercel)
@@ -53,7 +55,7 @@ Output:
 - Citrus Herb Pasta — From ₹389 (/assets/citrus_pasta.webp): PASS
 
 2.5 RegistrationForm Validation & Local Confirmation (verified on local preview & Vercel)
-- Empty submit:
+- Empty submit (guests has a default value of 2):
   * Focus moved to Full name field (aria-invalid="true").
   * Inline role="alert" messages shown for Full name, Email address, Preferred date.
   * Result: PASS
@@ -72,9 +74,9 @@ Output:
 3. MOBILE LIGHTHOUSE PERFORMANCE AUDIT (Live Vercel HTTPS URL)
 ================================================================================
 Command: `lighthouse https://restaurant-mu-ashy.vercel.app --only-categories=performance --form-factor=mobile --chrome-flags="--headless --no-sandbox"`
-Environment: Lighthouse 13.6.0, headless Microsoft Edge (Windows 11), mobile form factor
-Result: PASS (Score: 100 / 100, target >= 85)
-Metrics:
+Environment: Lighthouse CLI 13.6.0, headless Microsoft Edge (Windows 11), 28 Nov 2026, default mobile throttling (note: scores can vary slightly between runs)
+Result: PASS (3 runs: 100 / 99 / 100, target >= 85)
+Run 1 Metrics:
 - First Contentful Paint (FCP): 0.9 s
 - Largest Contentful Paint (LCP): 1.1 s
 - Total Blocking Time (TBT): 0 ms
