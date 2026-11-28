@@ -1,0 +1,80 @@
+APEX RESTAURANT INDIA — TEST RESULTS LOG
+Date: 2026-11-28
+Target: http://127.0.0.1:4173/ (Vite production preview build: `npm run build` + `vite preview --port 4173`)
+
+================================================================================
+1. PRODUCTION BUILD TEST
+================================================================================
+Command: `cd INPUT_FILES/REACT_VITE_STARTER && npm run build`
+Result: PASS
+Output:
+- vite v5.4.21 building for production
+- 42 modules transformed
+- dist/index.html: 0.81 kB (gzip: 0.46 kB)
+- dist/assets/index-B7kSHZh0.css: 10.63 kB (gzip: 2.58 kB)
+- dist/assets/index-5MoxeDcK.js: 156.69 kB (gzip: 50.06 kB)
+- Built in 1.61s with 0 errors and 0 warnings.
+
+================================================================================
+2. BROWSER QA TESTS (Chrome via Chrome DevTools on http://127.0.0.1:4173/)
+================================================================================
+2.1 Console & Network
+- Console errors: 0
+- Console warnings: 0
+- Network requests: 10 total, 0 failed, 0 404s
+  * GET / -> 200
+  * GET /favicon.svg -> 200
+  * GET /assets/hero_plate.webp -> 200
+  * GET /assets/apex_logo.svg -> 200
+  * GET /assets/garden_bowl.webp -> 200
+  * GET /assets/tandoor_plate.webp -> 200
+  * GET /assets/citrus_pasta.webp -> 200
+  * GET /assets/index-5MoxeDcK.js -> 200
+  * GET /assets/index-B7kSHZh0.css -> 200
+
+2.2 Responsive Viewports (No Horizontal Overflow)
+- 320x700  : PASS (Single-column stacked layout, no horizontal overflow)
+- 390x844  : PASS (Single-column stacked layout, mobile hamburger nav, no overflow)
+- 768x1024 : PASS (2-column hero/menu/form, desktop nav, no overflow)
+- 1024x768 : PASS (3-column menu grid, 2-column hero/form, no overflow)
+- 1440x900 : PASS (Full desktop layout, no overflow)
+
+2.3 Mobile Navigation Accessibility (390x844)
+- Initial state: button "Open menu" has aria-expanded="false", nav hidden.
+- Click toggle: button "Close menu" has aria-expanded="true", nav visible with 4 links.
+- Escape key: closes menu, sets aria-expanded="false", returns focus to toggle button.
+- Result: PASS
+
+2.4 Menu Cards & Images
+- Garden Harvest Bowl — From ₹349 (/assets/garden_bowl.webp): PASS
+- Smoky Tandoor Plate — From ₹429 (/assets/tandoor_plate.webp): PASS
+- Citrus Herb Pasta — From ₹389 (/assets/citrus_pasta.webp): PASS
+
+2.5 RegistrationForm Validation & Local Confirmation
+- Empty submit:
+  * Focus moved to Full name field (aria-invalid="true").
+  * Inline role="alert" messages shown for Full name, Email address, Preferred date.
+  * Result: PASS
+- Invalid inputs (email: "bad-email", date: "2020-01-01", guests: "0" / "200"):
+  * Inline role="alert" messages shown:
+    - "Please enter a valid email address."
+    - "Preferred date must be today or later."
+    - "Please enter a whole number of guests from 1 to 8."
+  * Result: PASS
+- Valid submit (Full name: "Aarav Sharma", Email: "aarav@example.com", Preferred date: "2026-12-15", Guests: "4", Dietary notes: "No nuts"):
+  * role="status" displayed: "Thanks! Your request has been recorded locally. A booking is not yet confirmed."
+  * Form reset to initial values with 0 network requests sent.
+  * Result: PASS
+
+================================================================================
+3. PRIVACY & SECRETS CHECK
+================================================================================
+Command: Select-String scan on src/ and index.html for secrets, keys, tokens, personal data
+Result: PASS (0 matches; only reference-only hello@apexrestaurant.example in Footer.jsx)
+
+================================================================================
+4. ENVIRONMENTS NOT TESTED
+================================================================================
+- QA-12 (Mobile Lighthouse Performance >= 85): Not Tested — Lighthouse CLI and a live HTTPS deployment URL are not available in this local environment.
+- QA-19 (Firefox): Not Tested — Firefox is not installed on this Windows machine.
+- QA-20 (Safari): Not Tested — Safari is unavailable on Windows 11.

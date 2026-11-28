@@ -1,0 +1,30 @@
+APEX RESTAURANT INDIA | REACT LANDING PAGE
+Job ID: tW8NnqJG2clGoEahqtGR
+Compensation: INR 864 fixed | Deadline: 1 December 2026 | Duration: 3 business days
+
+OBJECTIVE
+Build a single-page responsive React marketing website for Apex Restaurant India, including Header, Hero, Menu, RegistrationForm and Footer, using the supplied visual references, content and branded web assets.
+
+SOURCE FILES
+INPUT_FILES/DESIGN_REFERENCES/desktop_1440.png and mobile_390.png (SVG versions also included)
+INPUT_FILES/BRAND_ASSETS/ (original logo, hero and 3 menu illustrations; optimized WebP)
+INPUT_FILES/CONTENT/BRAND_AND_COPY.md, TECHNICAL_SPECIFICATION.md, MENU_ITEMS.json
+INPUT_FILES/REACT_VITE_STARTER/ (unfinished React/Vite + CSS Modules application)
+INPUT_FILES/QA/ACCEPTANCE_TEST_MATRIX.csv
+
+WORK STEPS
+1. Inspect both references, read all page copy, menu JSON and the technical specification.
+2. Install React/Vite dependencies and implement Header, Hero, Menu, RegistrationForm and Footer as reusable functional components.
+3. Use semantic HTML and CSS Modules with Flexbox/Grid; adapt smoothly across 320–1440px without horizontal overflow.
+4. Add accessible mobile navigation and client-side form validation. A valid submission must show local confirmation, not imply an external reservation.
+5. Optimize images using supplied WebP files, add descriptive alt text, and verify form/navigation behavior.
+6. Run production build, record actual Chrome/Firefox/Safari and Lighthouse results when available; prepare README and publish source to private GitHub with authorized reviewer access, and a live HTTPS preview.
+7. Submit GitHub URL, live preview URL, README, filled acceptance-test log and COMPLETION_NOTE.txt using one authorized view-only Google Drive folder link by 1 December 2026.
+
+ACCEPTANCE
+Airbnb-style React conventions, functional components and hooks, modular CSS, semantic markup, client-side registration validation and image optimization. Target mobile Lighthouse Performance >=85 with actual evidence. No hardcoded secrets; no unverified test claims.
+
+STATUS (2026-11-28)
+- Implementation completed in INPUT_FILES/REACT_VITE_STARTER/
+- Production build & Chrome DevTools QA verified on http://127.0.0.1:4173/ (see TEST_RESULTS.txt and INPUT_FILES/QA/ACCEPTANCE_TEST_MATRIX.csv)
+- Delivery summary and known limitations documented in COMPLETION_NOTE.txt

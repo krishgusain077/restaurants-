@@ -1,0 +1,155 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+
+.header__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.header__brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  min-height: 44px;
+}
+
+.header__logo {
+  height: 36px;
+  width: auto;
+}
+
+.header__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background-color: var(--white);
+  color: var(--pine);
+  cursor: pointer;
+}
+
+.header__toggle:hover {
+  background-color: var(--cream);
+}
+
+.header__nav {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.header__nav--open {
+  display: flex;
+}
+
+.header__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.header__link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.25rem;
+  color: var(--pine);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.header__link:hover {
+  color: var(--forest);
+}
+
+.header__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 1.5rem;
+  border-radius: 999px;
+  background-color: var(--forest);
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease;
+}
+
+.header__cta:hover {
+  background-color: var(--forest-dark);
+}
+
+@media (min-width: 768px) {
+  .header__inner {
+    flex-wrap: nowrap;
+    padding: 0.9rem 2rem;
+  }
+
+  .header__logo {
+    height: 40px;
+  }
+
+  .header__toggle {
+    display: none;
+  }
+
+  .header__nav {
+    display: flex;
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.75rem;
+    padding: 0;
+    border-top: 0;
+  }
+
+  .header__list {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .header__link {
+    min-height: 40px;
+    padding: 0.25rem 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .header__inner {
+    padding: 1rem 2.5rem;
+  }
+
+  .header__nav {
+    gap: 2.25rem;
+  }
+
+  .header__list {
+    gap: 2.25rem;
+  }
+}

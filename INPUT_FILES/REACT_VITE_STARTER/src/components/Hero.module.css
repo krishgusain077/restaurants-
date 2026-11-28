@@ -1,0 +1,138 @@
+.hero {
+  background-color: var(--cream);
+  padding: 2rem 1.25rem 2.5rem;
+}
+
+.hero__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero__content {
+  min-width: 0;
+}
+
+.hero__eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--forest);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero__title {
+  margin: 0 0 1rem;
+  color: var(--pine);
+  font-size: clamp(2.1rem, 6vw, 3.65rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.hero__body {
+  margin: 0 0 1.75rem;
+  color: var(--text-soft);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  max-width: 34rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+}
+
+.hero__ctaPrimary,
+.hero__ctaSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.75rem 1.75rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.98rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero__ctaPrimary {
+  width: 100%;
+  background-color: var(--forest);
+  color: var(--white);
+  border: 2px solid var(--forest);
+}
+
+.hero__ctaPrimary:hover {
+  background-color: var(--forest-dark);
+  border-color: var(--forest-dark);
+}
+
+.hero__ctaSecondary {
+  display: none;
+  background-color: transparent;
+  color: var(--forest);
+  border: 2px solid var(--forest);
+}
+
+.hero__ctaSecondary:hover {
+  background-color: var(--forest);
+  color: var(--white);
+}
+
+.hero__media {
+  min-width: 0;
+  background-color: var(--sage);
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 1rem;
+}
+
+.hero__image {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding: 3rem 2rem 3.5rem;
+  }
+
+  .hero__inner {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 2.5rem;
+  }
+
+  .hero__ctaPrimary {
+    width: auto;
+  }
+
+  .hero__ctaSecondary {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding: 3.75rem 2.5rem 4.5rem;
+  }
+
+  .hero__inner {
+    gap: 3.5rem;
+  }
+
+  .hero__eyebrow {
+    font-size: 0.85rem;
+  }
+
+  .hero__body {
+    font-size: 1.1rem;
+  }
+}

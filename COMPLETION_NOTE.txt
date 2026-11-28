@@ -1,0 +1,30 @@
+APEX RESTAURANT INDIA — COMPLETION NOTE
+Job ID: tW8NnqJG2clGoEahqtGR
+Date: 2026-11-28
+
+1. REPOSITORY & DEPLOYMENT
+- GitHub Repository: https://github.com/krishgusain077/restaurants-
+- Local Production Preview Verified: http://127.0.0.1:4173/ (`npm run build` + `vite preview`)
+- Live HTTPS Deployment URL: Pending (static Vite build in `INPUT_FILES/REACT_VITE_STARTER/dist` ready for Vercel or Netlify deployment).
+
+2. IMPLEMENTED COMPONENTS & ARCHITECTURE
+Built inside `INPUT_FILES/REACT_VITE_STARTER/` using React 18 functional components, hooks, and CSS Modules with BEM-style class naming:
+- `src/components/Header.jsx` + `Header.module.css`: Sticky white header, SVG brand logo, desktop navigation, and accessible mobile hamburger menu (keyboard Enter/Space, `aria-expanded`, `Escape` closes and restores focus).
+- `src/components/Hero.jsx` + `Hero.module.css`: Cream hero band with approved copy, primary/secondary pill CTAs, and eager-loaded `hero_plate.webp` (1100x850) in a sage panel.
+- `src/components/Menu.jsx` + `Menu.module.css`: Fixed import path to `../data/menuItems.json`; renders 3 responsive menu cards with lazy-loaded WebP images and approved prices (₹349, ₹429, ₹389).
+- `src/components/RegistrationForm.jsx` + `RegistrationForm.module.css`: Controlled form with client-side validation (`fullName` >= 2 chars, email regex, `date` >= local today, `guests` integer 1–8, `dietaryNotes` <= 300 chars), focus management on first invalid field, `role="alert"` errors, and `role="status"` local confirmation only (no network requests).
+- `src/components/Footer.jsx` + `Footer.module.css`: Brand name, tagline, navigation links, reference-only `hello@apexrestaurant.example`, and copyright.
+- `src/styles/global.css`, `index.html`, `public/favicon.svg`, `vite.config.js`: Design tokens, reduced-motion support, meta description, hero image preload, favicon, and automatic JSX transform config.
+
+3. DOCUMENTED DEVIATIONS (PER SECTION 4 & BRIEF)
+- Navigation link: Desktop reference showed "Our Story", which has no approved section or copy; replaced with "Reservation" (`#registration`).
+- Form fields: Desktop reference showed a combined "Preferred date and guests" input; implemented separate `Preferred date` and `Guests (1–8)` inputs to satisfy the approved validation rules.
+- Vite JSX config: Added `vite.config.js` with `esbuild: { jsx: 'automatic' }` (zero extra dependencies) because the starter `package.json` omitted `@vitejs/plugin-react`.
+- GitHub visibility: Pushed to `https://github.com/krishgusain077/restaurants-` as requested; repo privacy/reviewer access settings should be confirmed on GitHub.
+
+4. TESTS COMPLETED & KNOWN LIMITATIONS
+- Completed: Production build (`npm run build`), Chrome DevTools verification on `http://127.0.0.1:4173/` (0 console errors, 0 warnings, 0 failed requests), responsive visual checks at 320px/390px/768px/1024px/1440px, mobile menu keyboard/Escape check, all form validation & local confirmation checks, and secrets grep scan. Full log in `TEST_RESULTS.txt` and `INPUT_FILES/QA/ACCEPTANCE_TEST_MATRIX.csv`.
+- Not Tested (known limitations):
+  * Firefox (not installed on Windows machine)
+  * Safari (unavailable on Windows 11)
+  * Mobile Lighthouse Performance score (requires live HTTPS deployment URL and Lighthouse CLI).

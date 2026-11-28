@@ -1,0 +1,8 @@
+FINAL DELIVERY — APEX RESTAURANT INDIA
+[x] GitHub repository link containing the completed React/Vite source code and all permitted assets (https://github.com/krishgusain077/restaurants-); confirm private visibility & grant the project reviewer access on GitHub.
+[ ] Live HTTPS deployment link (Vercel or Netlify) of the completed landing page (local production preview verified on http://127.0.0.1:4173/).
+[x] README.md with setup commands, components, dependencies, form behavior and deployment notes.
+[x] Completed ACCEPTANCE_TEST_MATRIX.csv (and TEST_RESULTS.txt) with actual browser/Lighthouse evidence or clearly marked Not Tested where unavailable.
+[x] COMPLETION_NOTE.txt with GitHub URL, deployment status, known limitations and tests genuinely completed.
+[ ] Place deliverables and short completion note in a single Google Drive folder, shared Viewer with the authorized reviewer (do not make project-private content public).
+DEADLINE: 1 December 2026. FIXED COMPENSATION: INR 864.
