@@ -26,5 +26,6 @@ Airbnb-style React conventions, functional components and hooks, modular CSS, se
 
 STATUS (2026-11-28)
 - Implementation completed in INPUT_FILES/REACT_VITE_STARTER/
-- Production build & Chrome DevTools QA verified on http://127.0.0.1:4173/ (see TEST_RESULTS.txt and INPUT_FILES/QA/ACCEPTANCE_TEST_MATRIX.csv)
+- Live HTTPS deployment: https://restaurant-mu-ashy.vercel.app (Mobile Lighthouse Performance: 100/100)
+- Production build & Chrome DevTools QA verified on http://127.0.0.1:4173/ and https://restaurant-mu-ashy.vercel.app/ (see TEST_RESULTS.txt and INPUT_FILES/QA/ACCEPTANCE_TEST_MATRIX.csv)
 - Delivery summary and known limitations documented in COMPLETION_NOTE.txt

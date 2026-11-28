@@ -1,6 +1,8 @@
 APEX RESTAURANT INDIA — TEST RESULTS LOG
 Date: 2026-11-28
-Target: http://127.0.0.1:4173/ (Vite production preview build: `npm run build` + `vite preview --port 4173`)
+Targets Tested:
+- Local Preview: http://127.0.0.1:4173/ (`npm run build` + `vite preview --port 4173`)
+- Live HTTPS Deployment: https://restaurant-mu-ashy.vercel.app/
 
 ================================================================================
 1. PRODUCTION BUILD TEST
@@ -16,9 +18,9 @@ Output:
 - Built in 1.61s with 0 errors and 0 warnings.
 
 ================================================================================
-2. BROWSER QA TESTS (Chrome via Chrome DevTools on http://127.0.0.1:4173/)
+2. LIVE VERCEL & LOCAL PREVIEW BROWSER QA (Chrome via Chrome DevTools)
 ================================================================================
-2.1 Console & Network
+2.1 Console & Network (verified on both http://127.0.0.1:4173/ and https://restaurant-mu-ashy.vercel.app/)
 - Console errors: 0
 - Console warnings: 0
 - Network requests: 10 total, 0 failed, 0 404s
@@ -39,18 +41,18 @@ Output:
 - 1024x768 : PASS (3-column menu grid, 2-column hero/form, no overflow)
 - 1440x900 : PASS (Full desktop layout, no overflow)
 
-2.3 Mobile Navigation Accessibility (390x844)
+2.3 Mobile Navigation Accessibility (390x844, verified on local preview & Vercel)
 - Initial state: button "Open menu" has aria-expanded="false", nav hidden.
 - Click toggle: button "Close menu" has aria-expanded="true", nav visible with 4 links.
 - Escape key: closes menu, sets aria-expanded="false", returns focus to toggle button.
 - Result: PASS
 
-2.4 Menu Cards & Images
+2.4 Menu Cards & Images (verified on local preview & Vercel)
 - Garden Harvest Bowl — From ₹349 (/assets/garden_bowl.webp): PASS
 - Smoky Tandoor Plate — From ₹429 (/assets/tandoor_plate.webp): PASS
 - Citrus Herb Pasta — From ₹389 (/assets/citrus_pasta.webp): PASS
 
-2.5 RegistrationForm Validation & Local Confirmation
+2.5 RegistrationForm Validation & Local Confirmation (verified on local preview & Vercel)
 - Empty submit:
   * Focus moved to Full name field (aria-invalid="true").
   * Inline role="alert" messages shown for Full name, Email address, Preferred date.
@@ -67,14 +69,26 @@ Output:
   * Result: PASS
 
 ================================================================================
-3. PRIVACY & SECRETS CHECK
+3. MOBILE LIGHTHOUSE PERFORMANCE AUDIT (Live Vercel HTTPS URL)
+================================================================================
+Command: `lighthouse https://restaurant-mu-ashy.vercel.app --only-categories=performance --form-factor=mobile --chrome-flags="--headless --no-sandbox"`
+Environment: Lighthouse 13.6.0, headless Microsoft Edge (Windows 11), mobile form factor
+Result: PASS (Score: 100 / 100, target >= 85)
+Metrics:
+- First Contentful Paint (FCP): 0.9 s
+- Largest Contentful Paint (LCP): 1.1 s
+- Total Blocking Time (TBT): 0 ms
+- Cumulative Layout Shift (CLS): 0
+- Speed Index: 1.2 s
+
+================================================================================
+4. PRIVACY & SECRETS CHECK
 ================================================================================
 Command: Select-String scan on src/ and index.html for secrets, keys, tokens, personal data
 Result: PASS (0 matches; only reference-only hello@apexrestaurant.example in Footer.jsx)
 
 ================================================================================
-4. ENVIRONMENTS NOT TESTED
+5. ENVIRONMENTS NOT TESTED
 ================================================================================
-- QA-12 (Mobile Lighthouse Performance >= 85): Not Tested — Lighthouse CLI and a live HTTPS deployment URL are not available in this local environment.
 - QA-19 (Firefox): Not Tested — Firefox is not installed on this Windows machine.
 - QA-20 (Safari): Not Tested — Safari is unavailable on Windows 11.

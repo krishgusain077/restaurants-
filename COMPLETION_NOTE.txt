@@ -4,8 +4,8 @@ Date: 2026-11-28
 
 1. REPOSITORY & DEPLOYMENT
 - GitHub Repository: https://github.com/krishgusain077/restaurants-
+- Live HTTPS Deployment URL: https://restaurant-mu-ashy.vercel.app
 - Local Production Preview Verified: http://127.0.0.1:4173/ (`npm run build` + `vite preview`)
-- Live HTTPS Deployment URL: Pending (static Vite build in `INPUT_FILES/REACT_VITE_STARTER/dist` ready for Vercel or Netlify deployment).
 
 2. IMPLEMENTED COMPONENTS & ARCHITECTURE
 Built inside `INPUT_FILES/REACT_VITE_STARTER/` using React 18 functional components, hooks, and CSS Modules with BEM-style class naming:
@@ -23,8 +23,7 @@ Built inside `INPUT_FILES/REACT_VITE_STARTER/` using React 18 functional compone
 - GitHub visibility: Pushed to `https://github.com/krishgusain077/restaurants-` as requested; repo privacy/reviewer access settings should be confirmed on GitHub.
 
 4. TESTS COMPLETED & KNOWN LIMITATIONS
-- Completed: Production build (`npm run build`), Chrome DevTools verification on `http://127.0.0.1:4173/` (0 console errors, 0 warnings, 0 failed requests), responsive visual checks at 320px/390px/768px/1024px/1440px, mobile menu keyboard/Escape check, all form validation & local confirmation checks, and secrets grep scan. Full log in `TEST_RESULTS.txt` and `INPUT_FILES/QA/ACCEPTANCE_TEST_MATRIX.csv`.
+- Completed: Production build (`npm run build`), Chrome DevTools verification on both `http://127.0.0.1:4173/` and `https://restaurant-mu-ashy.vercel.app/` (0 console errors, 0 warnings, 0 failed requests), mobile Lighthouse 13.6.0 Performance audit on `https://restaurant-mu-ashy.vercel.app/` (score: 100/100; FCP 0.9 s, LCP 1.1 s, TBT 0 ms, CLS 0), responsive visual checks at 320px/390px/768px/1024px/1440px, mobile menu keyboard/Escape check, all form validation & local confirmation checks, and secrets grep scan. Full log in `TEST_RESULTS.txt` and `INPUT_FILES/QA/ACCEPTANCE_TEST_MATRIX.csv`.
 - Not Tested (known limitations):
   * Firefox (not installed on Windows machine)
-  * Safari (unavailable on Windows 11)
-  * Mobile Lighthouse Performance score (requires live HTTPS deployment URL and Lighthouse CLI).
+  * Safari (unavailable on Windows 11).
